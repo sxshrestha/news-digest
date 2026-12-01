@@ -7,6 +7,12 @@ We send one request to the Claude API with two "server tools" switched on:
 web_search and web_fetch. "Server tool" means Anthropic runs the searches
 for us; our code doesn't have to do anything while Claude researches.
 Claude searches, reads articles, then replies with the digest as JSON.
+
+If that JSON is malformed (for example, an unescaped quote inside a story),
+we don't throw away the expensive research. We make one small extra call,
+with no tools, that uses "structured outputs" to return the same digest as
+guaranteed-valid JSON. This is like fixing one bad row with a cleaning step
+instead of re-running the whole data collection.
 """
 
 import json
@@ -17,6 +23,59 @@ import anthropic
 
 from src import settings
 from src.prompt import SYSTEM_PROMPT, user_prompt
+
+
+# The exact shape of a digest, as a JSON Schema. Used only by the repair
+# step: structured outputs guarantee the reply parses and matches this shape.
+# (We can't use structured outputs on the main research call, because web
+# search results come with citations, and the API doesn't allow citations
+# together with structured outputs.)
+DIGEST_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "top_note": {"type": "string"},
+        "sections": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "name": {"type": "string"},
+                    "stories": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "emoji": {"type": "string"},
+                                "headline": {"type": "string"},
+                                "region": {"type": "string"},
+                                "paragraphs": {"type": "array", "items": {"type": "string"}},
+                                "sources": {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "object",
+                                        "properties": {
+                                            "name": {"type": "string"},
+                                            "url": {"type": "string"},
+                                        },
+                                        "required": ["name", "url"],
+                                        "additionalProperties": False,
+                                    },
+                                },
+                            },
+                            "required": ["emoji", "headline", "region", "paragraphs", "sources"],
+                            "additionalProperties": False,
+                        },
+                    },
+                },
+                "required": ["name", "stories"],
+                "additionalProperties": False,
+            },
+        },
+        "immigration_watch": {"type": "string"},
+    },
+    "required": ["top_note", "sections", "immigration_watch"],
+    "additionalProperties": False,
+}
 
 
 def _tools():
@@ -60,29 +119,76 @@ def _call_claude(client, messages):
     raise RuntimeError("Claude kept pausing; giving up for this run.")
 
 
-def _log_usage(response):
+def _log_usage(response, label=""):
     """Print what this call used, so you can see where the cost goes."""
     u = response.usage
     searches = getattr(getattr(u, "server_tool_use", None), "web_search_requests", 0)
     print(
-        f"  tokens in: {u.input_tokens:,}  out: {u.output_tokens:,}  "
+        f"  {label}tokens in: {u.input_tokens:,}  out: {u.output_tokens:,}  "
         f"web searches: {searches}  stop: {response.stop_reason}"
     )
 
 
-def _extract_json(response) -> dict:
+def _reply_text(response) -> str:
     """
-    Pull the JSON out of Claude's reply.
+    Join all the text in Claude's reply.
 
     The reply can be split across several text blocks (citations cause
-    this), so we join all the text, then take what's between the
-    <digest_json> tags.
+    this), so we glue them back together.
     """
-    text = "".join(b.text for b in response.content if b.type == "text")
+    return "".join(b.text for b in response.content if b.type == "text")
+
+
+def _repair_json(client, broken: str) -> dict:
+    """
+    Turn almost-valid digest JSON into valid JSON with one cheap call.
+
+    No tools, so no searching. output_config.format makes the API constrain
+    Claude's reply to DIGEST_SCHEMA, so the result always parses.
+    Costs about $0.05 (roughly 4k tokens in, 4k out), and only runs when the
+    main reply was malformed.
+    """
+    print("  JSON was malformed; asking Claude to repair it (no tools, ~$0.05)...")
+    response = client.messages.create(
+        model=settings.MODEL,
+        max_tokens=settings.MAX_OUTPUT_TOKENS,
+        messages=[{
+            "role": "user",
+            "content": (
+                "The text below is a news digest that was meant to be JSON but "
+                "has syntax errors (for example unescaped quotation marks). "
+                "Return the same digest as valid JSON. Keep every section, "
+                "story, paragraph, source and URL exactly as written; only fix "
+                "the syntax.\n\n" + broken
+            ),
+        }],
+        # Sent via extra_body so it works whichever SDK version is installed.
+        extra_body={
+            "output_config": {
+                "format": {"type": "json_schema", "schema": DIGEST_SCHEMA}
+            }
+        },
+    )
+    _log_usage(response, label="repair: ")
+    if response.stop_reason != "end_turn":
+        raise ValueError(f"JSON repair stopped early: {response.stop_reason}")
+    return json.loads(_reply_text(response))
+
+
+def _extract_json(client, response) -> dict:
+    """Pull the digest JSON out of Claude's reply, repairing it if needed."""
+    text = _reply_text(response)
     match = re.search(r"<digest_json>(.*?)</digest_json>", text, re.DOTALL)
     if not match:
         raise ValueError("No <digest_json> block in Claude's reply:\n" + text[-2000:])
-    return json.loads(match.group(1))
+    raw = match.group(1)
+    try:
+        return json.loads(raw)
+    except json.JSONDecodeError as e:
+        # Show where it broke, so the log explains what went wrong.
+        print(f"  JSON error: {e}")
+        print(f"  Near: ...{raw[max(0, e.pos - 150):e.pos + 50]}...")
+        return _repair_json(client, raw)
 
 
 def _validate(digest: dict) -> None:
@@ -114,7 +220,7 @@ def generate_digest(now: datetime, days_covered: int) -> dict:
 
     print(f"Asking {settings.MODEL} for the digest ({period})...")
     response = _call_claude(client, messages)
-    digest = _extract_json(response)
+    digest = _extract_json(client, response)
     _validate(digest)
 
     digest["generated_at"] = now.isoformat()

@@ -10,6 +10,8 @@ Dec 1 changes (after reviewing the first real run):
 - Cite original publishers, not reposts or aggregators.
 - Immigration: check official government pages first.
 - One event per story.
+- Use single quotes for quotations inside the text, because an unescaped
+  double quote breaks the JSON (this caused the first GitHub run to fail).
 """
 
 SYSTEM_PROMPT = """\
@@ -42,7 +44,7 @@ aggregators, or a newspaper running a wire story), find and cite the \
 original (the wire service, the newspaper that reported it, or the agency \
 that announced it) instead.
 - Never cite an aggregator or a summary of other reports as a source, and \
-never describe a source in the text as "an aggregator".
+never describe a source in the text as 'an aggregator'.
 - US Immigration: check the official source first (uscis.gov, dol.gov, \
 travel.state.gov for the Visa Bulletin, federalregister.gov for proposed \
 rules). Use law-firm or tracker sites only as a second source or for \
@@ -66,7 +68,7 @@ Don't fold an unrelated incident into a story because it shares a country.
 editorial perspectives.
 - Never source facts from opinion pieces or strongly partisan outlets.
 - No editorialising, blame or loaded language. If accounts conflict, say so \
-("Reuters reports X; Al Jazeera reports Y").
+(Reuters reports X; Al Jazeera reports Y).
 - If only one source covers a story, note that.
 
 ## Writing
@@ -78,10 +80,10 @@ Explain jargon. Be precise about visa categories.
 
 The Immigration Watch note is 2-4 plain-English sentences summarising what \
 changed for people in employment-based visa and green card processes, in \
-the third person ("applicants with pending PERM cases should note..."). \
-Never address the reader as "you". If nothing notable happened, write: \
-"No significant changes in this period affecting employment-based visas or \
-green card applications."
+the third person (for example: applicants with pending PERM cases should \
+note...). Never address the reader as 'you'. If nothing notable happened, \
+write: No significant changes in this period affecting employment-based \
+visas or green card applications.
 
 ## Output format
 When your research is done, reply with ONLY a JSON object inside \
@@ -107,6 +109,10 @@ When your research is done, reply with ONLY a JSON object inside \
   "immigration_watch": "2-4 sentences."
 }
 </digest_json>
+
+The JSON must be valid. Inside any text value, use single quotes for \
+quotations and titles (He called it 'a fair response'), never double quotes, \
+because a double quote inside a value breaks the JSON.
 
 Section names must be exactly: "World Politics & Geopolitics", \
 "Business & Markets", "Science & Technology", "Climate & Environment", \
