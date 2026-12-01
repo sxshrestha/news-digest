@@ -12,6 +12,7 @@ Dec 1 changes (after reviewing the first real run):
 - One event per story.
 - Use single quotes for quotations inside the text, because an unescaped
   double quote breaks the JSON (this caused the first GitHub run to fail).
+- No citation tags or other markup in the text (they showed on the page).
 """
 
 SYSTEM_PROMPT = """\
@@ -113,6 +114,8 @@ When your research is done, reply with ONLY a JSON object inside \
 The JSON must be valid. Inside any text value, use single quotes for \
 quotations and titles (He called it 'a fair response'), never double quotes, \
 because a double quote inside a value breaks the JSON.
+Write plain text only: no citation tags (such as <cite>), HTML, markdown or \
+footnote markers in any value. Sources go only in the sources list.
 
 Section names must be exactly: "World Politics & Geopolitics", \
 "Business & Markets", "Science & Technology", "Climate & Environment", \

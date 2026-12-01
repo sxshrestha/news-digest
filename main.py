@@ -4,10 +4,13 @@ Entry point. Run this to (maybe) make a new digest and rebuild the page.
     python main.py            # scheduled behaviour: only runs if the last
                               # digest is UPDATE_EVERY_DAYS old (see settings.py)
     python main.py --force    # refresh now, whatever the date
+    python main.py --rebuild  # no API call: clean the current digest and
+                              # rebuild the page (after code/template fixes)
     python main.py --sample   # build the page from sample data, no API call
 
-The GitHub workflow runs `python main.py` every morning and
-`python main.py --force` when you press "Run workflow".
+The GitHub workflow runs `python main.py` every morning. "Run workflow"
+runs `--force` (new digest) or `--rebuild` (page only), depending on the
+mode you pick.
 """
 
 import argparse
@@ -22,6 +25,7 @@ from dotenv import load_dotenv
 load_dotenv()  # reads ANTHROPIC_API_KEY from a .env file if there is one (laptop only)
 
 from src import settings
+from src.clean import clean_digest
 from src.render import render_page
 
 
@@ -31,6 +35,13 @@ def load_previous():
         return None
     with open(settings.DATA_FILE, encoding="utf-8") as f:
         return json.load(f)
+
+
+def save_and_render(digest):
+    """Write the digest data and rebuild the page from it."""
+    with open(settings.DATA_FILE, "w", encoding="utf-8") as f:
+        json.dump(digest, f, ensure_ascii=False, indent=2)
+    render_page(digest, settings.PAGE_FILE)
 
 
 def is_due(previous, now) -> bool:
@@ -55,6 +66,8 @@ def report(updated: bool):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--force", action="store_true", help="refresh now")
+    parser.add_argument("--rebuild", action="store_true",
+                        help="clean the current digest and rebuild the page, no API")
     parser.add_argument("--sample", action="store_true", help="use sample data, no API")
     args = parser.parse_args()
 
@@ -68,6 +81,18 @@ def main():
         return
 
     previous = load_previous()
+
+    if args.rebuild:
+        # Free: reuses the stories we already paid for. The dates stay the
+        # same, so the 5-day schedule isn't affected.
+        if previous is None:
+            print("No digest to rebuild yet.")
+            report(updated=False)
+            return
+        save_and_render(clean_digest(previous))
+        report(updated=True)
+        return
+
     if not args.force and not is_due(previous, now):
         print(f"Last digest is under {settings.UPDATE_EVERY_DAYS} days old; skipping.")
         report(updated=False)
@@ -84,9 +109,7 @@ def main():
         report(updated=False)
         sys.exit(1)
 
-    with open(settings.DATA_FILE, "w", encoding="utf-8") as f:
-        json.dump(digest, f, ensure_ascii=False, indent=2)
-    render_page(digest, settings.PAGE_FILE)
+    save_and_render(digest)
     report(updated=True)
 
 

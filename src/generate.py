@@ -22,6 +22,7 @@ from datetime import datetime, timedelta
 import anthropic
 
 from src import settings
+from src.clean import clean_digest
 from src.prompt import SYSTEM_PROMPT, user_prompt
 
 
@@ -220,7 +221,7 @@ def generate_digest(now: datetime, days_covered: int) -> dict:
 
     print(f"Asking {settings.MODEL} for the digest ({period})...")
     response = _call_claude(client, messages)
-    digest = _extract_json(client, response)
+    digest = clean_digest(_extract_json(client, response))
     _validate(digest)
 
     digest["generated_at"] = now.isoformat()

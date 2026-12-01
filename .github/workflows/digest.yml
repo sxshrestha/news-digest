@@ -4,8 +4,10 @@
 #  - Every morning it wakes up and runs main.py. main.py only calls the
 #    API if the last digest is 5+ days old, so most mornings it does nothing
 #    and costs nothing.
-#  - "Run workflow" (the Refresh button) runs main.py --force: a new
-#    digest right away.
+#  - "Run workflow" (the Refresh button) lets you pick a mode:
+#      new-digest   -> main.py --force:   a new digest right away (~$1)
+#      rebuild-page -> main.py --rebuild: re-clean the current digest and
+#                      rebuild the page, no API call (free)
 
 name: Update digest
 
@@ -13,6 +15,14 @@ on:
   schedule:
     - cron: "0 11 * * *"   # 11:00 UTC = 6am ET in winter, 7am ET in summer
   workflow_dispatch:        # adds the "Run workflow" button on GitHub
+    inputs:
+      mode:
+        description: "new-digest costs about $1; rebuild-page is free"
+        type: choice
+        options:
+          - new-digest
+          - rebuild-page
+        default: new-digest
 
 permissions:
   contents: write   # to save the new digest back to the repo
@@ -30,34 +40,39 @@ jobs:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
           cache: pip
 
       - run: pip install -r requirements.txt
 
-      - name: Make digest (if due, or if refreshed by hand)
+      - name: Make digest (if due, or if run by hand)
         id: digest
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}   # stored safely in repo settings
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            python main.py --force
+            if [ "${{ inputs.mode }}" = "rebuild-page" ]; then
+              python main.py --rebuild
+            else
+              python main.py --force
+            fi
           else
             python main.py
           fi
 
-      # Everything below only runs when a new digest was made.
+      # Everything below only runs when the page changed.
       - name: Save digest to the repo
         if: steps.digest.outputs.updated == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add docs/
-          git commit -m "Digest update $(date -u +%Y-%m-%d)"
+          # Only commit if something actually changed (a rebuild may not).
+          git diff --cached --quiet || git commit -m "Digest update $(date -u +%Y-%m-%d)"
           git push
 
       - uses: actions/configure-pages@v5
