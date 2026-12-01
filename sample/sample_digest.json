@@ -1,0 +1,82 @@
+{
+  "period": "Sample period",
+  "top_note": "This is placeholder text for previewing the layout. It is not real news.",
+  "sections": [
+    {
+      "name": "World Politics & Geopolitics",
+      "stories": [
+        {
+          "emoji": "🌍",
+          "headline": "Sample headline about a regional summit",
+          "region": "Example Region",
+          "paragraphs": [
+            "First paragraph: what happened, written in a factual wire-service style with specific, concrete details.",
+            "Second paragraph: why it matters, with broader context, implications and who is affected.",
+            "Third paragraph: what to watch next, or one detail that adds texture to the story."
+          ],
+          "sources": [{"name": "Example Wire", "url": "https://example.com/a"}, {"name": "Example News", "url": "https://example.com/b"}]
+        },
+        {
+          "emoji": "🗳️",
+          "headline": "Sample headline about an election result",
+          "region": "Example Country",
+          "paragraphs": [
+            "What happened, in two or three sentences.",
+            "Why it matters, in two or three sentences.",
+            "What to watch next."
+          ],
+          "sources": [{"name": "Example Wire", "url": "https://example.com/c"}]
+        }
+      ]
+    },
+    {
+      "name": "Business & Markets",
+      "stories": [
+        {
+          "emoji": "📈",
+          "headline": "Sample headline about central bank rates",
+          "region": "Global",
+          "paragraphs": ["What happened.", "Why it matters.", "What to watch next."],
+          "sources": [{"name": "Example Business", "url": "https://example.com/d"}]
+        }
+      ]
+    },
+    {
+      "name": "Science & Technology",
+      "stories": [
+        {
+          "emoji": "🔬",
+          "headline": "Sample headline about a research finding",
+          "region": "Example Country",
+          "paragraphs": ["What happened.", "Why it matters.", "What to watch next."],
+          "sources": [{"name": "Example Journal", "url": "https://example.com/e"}]
+        }
+      ]
+    },
+    {
+      "name": "Climate & Environment",
+      "stories": [
+        {
+          "emoji": "🌱",
+          "headline": "Sample headline about climate negotiations",
+          "region": "Global",
+          "paragraphs": ["What happened.", "Why it matters.", "What to watch next."],
+          "sources": [{"name": "Example Climate", "url": "https://example.com/f"}]
+        }
+      ]
+    },
+    {
+      "name": "US Immigration",
+      "stories": [
+        {
+          "emoji": "🛂",
+          "headline": "Sample headline about a visa bulletin update",
+          "region": "United States",
+          "paragraphs": ["What happened.", "Why it matters for applicants.", "What to watch next."],
+          "sources": [{"name": "Example Agency", "url": "https://example.com/g"}]
+        }
+      ]
+    }
+  ],
+  "immigration_watch": "Placeholder: two to four plain-English sentences summarising what changed for people in employment-based visa and green card processes during the period."
+}

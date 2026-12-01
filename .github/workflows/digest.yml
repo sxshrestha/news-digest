@@ -1,0 +1,73 @@
+# GitHub Actions runs this file on GitHub's computers, so nothing has to run
+# on your laptop.
+#
+#  - Every morning it wakes up and runs main.py. main.py only calls the
+#    API if the last digest is 5+ days old, so most mornings it does nothing
+#    and costs nothing.
+#  - "Run workflow" (the Refresh button) runs main.py --force: a new
+#    digest right away.
+
+name: Update digest
+
+on:
+  schedule:
+    - cron: "0 11 * * *"   # 11:00 UTC = 6am ET in winter, 7am ET in summer
+  workflow_dispatch:        # adds the "Run workflow" button on GitHub
+
+permissions:
+  contents: write   # to save the new digest back to the repo
+  pages: write      # to publish the page
+  id-token: write   # required by GitHub Pages deployment
+
+concurrency:        # never run two updates at once
+  group: digest
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Make digest (if due, or if refreshed by hand)
+        id: digest
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}   # stored safely in repo settings
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            python main.py --force
+          else
+            python main.py
+          fi
+
+      # Everything below only runs when a new digest was made.
+      - name: Save digest to the repo
+        if: steps.digest.outputs.updated == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add docs/
+          git commit -m "Digest update $(date -u +%Y-%m-%d)"
+          git push
+
+      - uses: actions/configure-pages@v5
+        if: steps.digest.outputs.updated == 'true'
+
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.digest.outputs.updated == 'true'
+        with:
+          path: docs
+
+      - id: deploy
+        if: steps.digest.outputs.updated == 'true'
+        uses: actions/deploy-pages@v4

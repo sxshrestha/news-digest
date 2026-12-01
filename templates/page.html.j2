@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Global Digest · {{ digest.period }}</title>
+  <style>
+    :root {
+      --paper: #f7f4ee; --ink: #1d1b18; --muted: #6b665d; --rule: #ddd6c8;
+      --accent: #8a2c1d; --callout: #efe8da;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --paper: #17161a; --ink: #ebe7df; --muted: #a39e94; --rule: #34313a;
+              --accent: #e0846f; --callout: #232129; }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink);
+           font: 17px/1.65 Charter, "Iowan Old Style", Georgia, serif; }
+    main { max-width: 680px; margin: 0 auto; padding: 40px 22px 80px; }
+    .sans { font-family: -apple-system, "Segoe UI", system-ui, sans-serif; }
+
+    header { border-bottom: 3px double var(--rule); padding-bottom: 18px; margin-bottom: 8px; }
+    .masthead { display: flex; justify-content: space-between; align-items: start; gap: 16px; }
+    h1 { font-size: 34px; line-height: 1.1; margin: 0 0 6px; letter-spacing: -0.01em; }
+    .period { font-size: 14px; color: var(--muted); margin: 0; }
+    .meta { font-size: 13px; color: var(--muted); margin-top: 12px; }
+    .refresh { flex-shrink: 0; font-size: 13px; font-weight: 600; color: var(--accent);
+               border: 1px solid var(--accent); border-radius: 999px; padding: 6px 14px;
+               text-decoration: none; white-space: nowrap; }
+    .refresh:hover { background: var(--accent); color: var(--paper); }
+    .top-note { background: var(--callout); padding: 12px 16px; border-radius: 6px;
+                font-size: 15px; margin: 18px 0 0; }
+
+    section { margin-top: 40px; }
+    .section-label { font-size: 12px; font-weight: 700; letter-spacing: 0.12em;
+                     text-transform: uppercase; color: var(--accent);
+                     border-bottom: 1px solid var(--rule); padding-bottom: 6px; margin: 0 0 18px; }
+    article { margin-bottom: 34px; }
+    article + article { border-top: 1px solid var(--rule); padding-top: 28px; }
+    h2 { font-size: 23px; line-height: 1.25; margin: 0 0 4px; }
+    .region { font-size: 13px; color: var(--muted); margin: 0 0 12px; }
+    article p { margin: 0 0 14px; }
+    .sources { font-size: 13px; color: var(--muted); }
+    .sources a { color: var(--muted); text-underline-offset: 2px; }
+    .sources a + a::before { content: " · "; color: var(--muted); display: inline-block; padding: 0 4px; text-decoration: none; }
+
+    .watch { margin-top: 44px; background: var(--callout); border-left: 4px solid var(--accent);
+             padding: 18px 20px; border-radius: 0 6px 6px 0; }
+    .watch h3 { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;
+                margin: 0 0 8px; color: var(--accent); }
+    .watch p { margin: 0; }
+    footer { margin-top: 48px; font-size: 12px; color: var(--muted); text-align: center; }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="masthead">
+      <div>
+        <h1>Global Digest</h1>
+        <p class="period sans">{{ digest.period }} · {{ story_count }} stories</p>
+      </div>
+      {% if refresh_url %}
+      <a class="refresh sans" href="{{ refresh_url }}" target="_blank" rel="noopener"
+         title="Opens GitHub. Click 'Run workflow'; the new digest appears in about 5 minutes.">↻ Refresh now</a>
+      {% endif %}
+    </div>
+    <div class="meta sans">Updated {{ updated_text }} · Next automatic update {{ next_text }}</div>
+    {% if digest.top_note %}<p class="top-note sans">{{ digest.top_note }}</p>{% endif %}
+  </header>
+
+  {% for section in digest.sections if section.stories %}
+  <section>
+    <h4 class="section-label sans">{% if section.name == "US Immigration" %}🛂 {% endif %}{{ section.name }}</h4>
+    {% for story in section.stories %}
+    <article>
+      <h2>{{ story.emoji }} {{ story.headline }}</h2>
+      {% if story.region %}<p class="region sans">{{ story.region }}</p>{% endif %}
+      {% for para in story.paragraphs %}<p>{{ para }}</p>{% endfor %}
+      <div class="sources sans">Sources:
+        {% for s in story.sources %}<a href="{{ s.url }}" target="_blank" rel="noopener">{{ s.name }}</a>{% endfor %}
+      </div>
+    </article>
+    {% endfor %}
+  </section>
+  {% endfor %}
+
+  <aside class="watch">
+    <h3 class="sans">Immigration Watch · What changed</h3>
+    <p>{{ digest.immigration_watch }}</p>
+  </aside>
+
+  <footer class="sans">Researched and written by Claude from public news sources. Check sources before acting on anything.</footer>
+</main>
+</body>
+</html>
