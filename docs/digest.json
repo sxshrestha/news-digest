@@ -1,46 +1,46 @@
 {
-  "top_note": "",
+  "top_note": "Tensions over Iran and the Strait of Hormuz, and fears of a wider war in Europe, dominate the week.",
   "sections": [
     {
       "name": "World Politics & Geopolitics",
       "stories": [
         {
-          "emoji": "🇺🇦",
-          "headline": "Russian missile strike hits Zelenskyy's hometown as Kyiv presses for air defences",
-          "region": "Ukraine / Russia",
+          "emoji": "🛢️",
+          "headline": "Israel reportedly held off on Iran strike as Tehran threatens US data centres",
+          "region": "Middle East / Iran / Israel / US",
           "paragraphs": [
-            "A Russian strike on the centre of Kryvyi Rih, Ukrainian President Volodymyr Zelenskyy's hometown, killed two people and wounded 60 others, local officials said Saturday. A 7-year-old boy and a 20-year-old woman were killed in the Friday-night attack. It damaged about 25 apartment buildings, a hospital, schools and an industrial facility, according to the city administration head. Separately, a Russian cargo ship bound for Kaliningrad caught fire in the Gulf of Finland on Saturday after being hit by drones, Finnish and Russian officials said. Who launched the drones has not been established in the sources reviewed.",
-            "Zelenskyy said Putin 'doesn't want to stop the war' and is looking to escalate. Speaking in Kyiv alongside UK Defence Secretary Wes Streeting, he called Ukraine's repeated attacks on the Kerch Bridge, which links occupied Crimea to the Russian mainland, a 'fair response' to Russian attacks on Ukrainian bridges. Kryvyi Rih, an industrial steel town, has been hit dozens of times since the full-scale war began in 2022. The Gulf of Finland incident, if linked to the war, would put Baltic shipping closer to the fighting.",
-            "Kyiv is also lobbying Washington on air defence. An aggregator summarising reports says Zelenskyy urged the US to release Patriot missiles as Russian attacks killed seven people in Ukraine. Watch for any US decision on Patriot deliveries and for official attribution of the Baltic ship fire. Casualty figures come from Ukrainian local officials and have not been independently verified."
+            "<cite index='103-1,103-3'>The Associated Press reported on Monday that Israeli Prime Minister Benjamin Netanyahu sought US permission to strike Iran this week but was discouraged by the Trump administration. Officials from two Middle Eastern countries said Netanyahu told Washington Israel would act alone but asked for help defending against a counterattack.</cite> <cite index='103-5'>Netanyahu's office described the AP report as fake news.</cite> <cite index='6-3'>Separately, Iran's Revolutionary Guard Navy said three oil tankers struck mines while trying to leave the Strait of Hormuz.</cite>",
+            "<cite index='104-3,104-4'>AP said US officials have pressed Netanyahu on the wisdom of new strikes before a new Israeli government is formed. It also said fresh strikes are far from ideal for Trump as he prepares to deal with a Democratic-controlled Congress.</cite> <cite index='4-1'>Meanwhile Iran's Supreme National Security Council secretary, Mohsen Rezaei, told CNN that Iran would target US-company data centres under construction in the Middle East if the war resumes.</cite> <cite index='6-8'>He also said Iran is preparing to break the US maritime blockade, reimposed four months ago.</cite>",
+            "Watch for whether Israel's government formation talks change Netanyahu's calculus, and for further incidents around Hormuz. Most details of the Israeli request rest on anonymous regional officials, and Israel disputes them. Oil markets have so far largely looked through the shipping attacks (see Business)."
           ],
           "sources": [
             {
-              "name": "AP (via Washington Times)",
-              "url": "https://www.washingtontimes.com/news/2026/nov/21/ballistic-missile-attack-kryvyi-rih-hometown-volodymyr-zelenskyy/"
+              "name": "Associated Press",
+              "url": "https://apnews.com/article/israel-iran-us-netanyahu-trump-strike-war-28df857a8d51388d7fc00c06fbdd1bd7"
             },
             {
-              "name": "France 24",
-              "url": "https://www.france24.com/en/europe/20261121-russia-attacks-zelensky-s-hometown-ukraine-reaffirms-wish-to-join-nato"
+              "name": "Anadolu Agency",
+              "url": "https://www.aa.com.tr/en/world/morning-briefing-dec-1-2026/4143449"
             }
           ]
         },
         {
-          "emoji": "🇸🇩",
-          "headline": "Drone strikes hit Khartoum and damage a UN building",
-          "region": "Sudan",
+          "emoji": "🇺🇦",
+          "headline": "Russian strikes hit Kyiv as Europe fears the war spreading to the seas",
+          "region": "Ukraine / Europe",
           "paragraphs": [
-            "Drone attacks blamed on Sudan's paramilitary Rapid Support Forces (RSF) killed four people in and around Khartoum on Sunday and damaged a United Nations building, according to local reports and UN officials. Al Jazeera's correspondent in Omdurman reported that three people were killed and nine wounded when a drone hit a home in the north of the city. A child was killed in a separate attack south of the capital. The UN's humanitarian coordinator in Sudan, Denise Brown, said a UN building was damaged while staff were inside.",
-            "The UN humanitarian office called the danger to its personnel in a civilian neighbourhood 'unacceptable'. UNICEF has said drones account for about two-thirds of children killed or injured in Sudan between January and September. Sudan has been in civil war since April 2023, with the army under Abdel-Fattah al-Burhan and the RSF led by Mohamed Hamdan Daglo fighting for control. The conflict has made drones a main way of striking cities far from the front lines, which also puts aid operations at risk.",
-            "Sudan has lodged complaints with the UN Security Council and the African Union over alleged drone operations originating in Ethiopia. The sources reviewed carry only the Sudanese side of that claim. Days earlier, a Sudanese army drone strike killed 15 people, including four children, in a West Kordofan village. Watch for any Security Council response and for further strikes on Khartoum. This story rests mainly on Al Jazeera and AFP reporting."
+            "<cite index='9-3'>Reuters reported that Russian missile and drone strikes on Kyiv killed four people and wounded 32 on Tuesday, according to the city's mayor.</cite> <cite index='6-3'>AP's tally, as relayed in a news roundup, was five dead and more than 20 wounded across Ukraine.</cite> <cite index='2-3'>Al Jazeera put the toll at six dead in the Kyiv region.</cite> The differing figures likely reflect different areas and times of counting.",
+            "<cite index='9-4'>US envoys Steve Witkoff and Jared Kushner were due to brief senators behind closed doors on Tuesday on efforts to end the war.</cite> Al Jazeera, citing AFP and Reuters, reported that Germany and Italy have urged Ukraine to avoid widening the conflict. <cite index='4-1'>Italian Prime Minister Giorgia Meloni called taking the war into the Mediterranean 'a mistake' after Ukraine sank a Russian vessel in Libyan waters on 22 November.</cite> German Chancellor Friedrich Merz said such strikes 'may be legitimate, but we don't want this.' Ukraine's security service has called the vessels legitimate military targets.",
+            "<cite index='6-3'>Estonia has separately closed its southern border crossings with Russia for at least six months after a suspected sabotage attack it blames on Moscow.</cite> New peace talks are expected, but no date or terms have been published in the sources reviewed."
           ],
           "sources": [
             {
               "name": "Al Jazeera",
-              "url": "https://www.aljazeera.com/news/2026/11/22/rsf-drones-kill-four-in-khartoum"
+              "url": "https://www.aljazeera.com/news/2026/11/30/germany-italy-caution-ukraine-on-widening-war-after-libya-baltic-strikes"
             },
             {
-              "name": "allAfrica",
-              "url": "https://allafrica.com/stories/202611230147.html"
+              "name": "Reuters",
+              "url": "https://www.reuters.com/world/us/trump-envoys-give-classified-us-senate-briefing-new-ukraine-talks-loom-2026-12-01/"
             }
           ]
         }
@@ -51,21 +51,17 @@
       "stories": [
         {
           "emoji": "📉",
-          "headline": "AI-stock rout drives worst Wall Street week since April 2025; Asian governments step in",
-          "region": "US / Asia",
+          "headline": "Oil posts its steepest monthly fall of the year despite tanker attacks",
+          "region": "Global / Gulf",
           "paragraphs": [
-            "US stocks ended the week to November 20 sharply lower. The S&P 500 had its worst week since April 2025, and the Nasdaq Composite fell 10.02%. The S&P 500 closed at 6,910.39, down 8.61% on the week, as Nvidia fell 22.92%. The VIX volatility index touched 40.03 before closing at 35.89. The slide followed the shock exit of Jensen Huang as Nvidia CEO, then Nvidia's earnings and Anthropic's IPO. Anthropic shares fell 8.5% on Friday, their first full day of trading after Thursday's biggest-ever IPO, to $88.91 against an $83 IPO price.",
-            "Investors are doubting whether the huge spending on AI data centres will pay off. The Nvidia leadership crisis and fears of higher Fed rates added to the pressure. Deutsche Bank's Jim Reid said it was 'no longer simply a tech selloff'. Taiwan, China and South Korea announced measures to support financial markets. Taiwan's benchmark index had its worst weekly performance since August 1990. China's Shanghai and Shenzhen exchanges cut the margin-financing ratio (how much investors may borrow to buy securities) to 80% from 100%.",
-            "On Monday, Nasdaq 100 futures were up 3.3% and S&P 500 futures up 2.5%, according to Reuters. Nvidia rose about 8% in premarket trading after a 26% weekly decline. The personal consumption expenditures price index, the Fed's primary inflation gauge, is due this week, in a Thanksgiving-shortened trading week. Weekly percentage figures vary slightly between data providers. The Nasdaq's relative ranking against past weeks also differs between reports."
+            "<cite index='72-1'>Reuters reported that oil prices settled lower on 30 November, marking their first monthly loss since June, as Middle East producers kept exporting despite attacks on tankers in the Strait of Hormuz.</cite> <cite index='71-2'>Anadolu Agency said January Brent futures fell 18.7% in November to $95.66 a barrel, the benchmark's steepest monthly decline of the year.</cite> <cite index='72-3'>US West Texas Intermediate settled at $82.40.</cite>",
+            "<cite index='71-2'>Anadolu attributes the drop to recovering flows through Hormuz, rising global production and growing expectations of a supply surplus.</cite> <cite index='72-4'>ANZ analysts noted Gulf exports rose in the week to 27 November but remain weak at 12.5 million barrels a day.</cite> <cite index='14-2'>On Wall Street, the S&P 500 lost 3.1% in November despite a rebound on the final trading day, per the Reuters closing report as relayed in a market summary.</cite>",
+            "The price fall sits uneasily with the security picture: Iran's threats and the mine incidents show how quickly supply expectations could change. <cite index='76-9'>Forecasters also expect the diesel market to slip into deficit by spring 2027, even as crude buyers prepare for a surplus.</cite>"
           ],
           "sources": [
             {
-              "name": "Axios",
-              "url": "https://www.axios.com/2026/11/20/anthropic-ipo-nvidia-ai-tech-selloff"
-            },
-            {
-              "name": "The European Financial Review (citing Reuters)",
-              "url": "https://europeanfinancialreview.com/us-stock-futures-jump-3-after-last-weeks-ai-selloff-as-asian-governments-step-in-to-support-markets"
+              "name": "Anadolu Agency",
+              "url": "https://www.aa.com.tr/en/energy/oil/recovery-in-oil-production-drives-prices-down-nearly-20-in-november/61323"
             }
           ]
         }
@@ -75,22 +71,22 @@
       "name": "Science & Technology",
       "stories": [
         {
-          "emoji": "🪐",
-          "headline": "BepiColombo enters orbit around Mercury despite a shortened burn",
-          "region": "Mercury / Europe / Japan",
+          "emoji": "🤖",
+          "headline": "Anthropic delays next model's training and calls for AI 'speed limits'",
+          "region": "United States",
           "paragraphs": [
-            "On 21 November, starting at 18:24 UTC, the European-Japanese BepiColombo spacecraft achieved Mercury orbit insertion. It passed about 635 km above the surface as its thrusters fired. The burn was expected to last 37 minutes. A software issue shortened the burn, but ESA said the spacecraft was safe and teams were investigating.",
-            "BepiColombo became only the second mission to orbit Mercury, after NASA's MESSENGER. The mission is designed to investigate why Mercury has a magnetic field and ice in its polar craters. Arrival was originally expected in December 2025 but slipped after thruster problems were found in September 2024.",
-            "Capture starts a sequence of 16 manoeuvres to lower and reshape the orbit. JAXA's Mio orbiter is due to separate around 9 to 10 December, and ESA's MPO orbiter should reach its science orbit on 10 March 2027. One outlet noted that ESA had not yet said how the shorter burn changed the orbit or whether later steps need adjusting. ESA has promised an update on next steps."
+            "<cite index='60-2'>Anthropic CEO Dario Amodei said the company has delayed pretraining of its next model by at least six weeks, from November to January, to improve the security of its model weights and the quality of its alignment.</cite> Pretraining is the first and most expensive phase of building a frontier AI model. <cite index='60-3'>Amodei said the delay was not a response to any specific safety or security incident.</cite>",
+            "<cite index='64-3,64-4'>In an essay he set out five principles for frontier AI legislation, including mandatory risk assessments and a 60-to-90-day waiting period before a much more capable model can be used to improve future models.</cite> <cite index='10-8'>OpenAI also published a call for limits on how far AI should exceed human capability.</cite> <cite index='60-4'>Amodei noted that Anthropic has not paused smaller-scale internal R&D, which will let it make up some of the delay.</cite>",
+            "<cite index='61-1'>TechCrunch reports that critics say the company's lobbying and a leaked draft bill tell a different story from the public stance.</cite> Whether rivals follow, and whether lawmakers take up the proposals, will determine if this is a lasting shift or a one-off pause."
           ],
           "sources": [
             {
-              "name": "ESA",
-              "url": "https://www.esa.int/articles/about-us/directorates/operations/bepicolombo-safely-in-mercury-orbit-despite-unexpected-challenge"
+              "name": "CNBC",
+              "url": "https://www.cnbc.com/2026/11/30/anthropic-delays-ai-model-pretraining-january.html"
             },
             {
-              "name": "Space.com",
-              "url": "https://www.space.com/space-exploration/missions/esa-jaxa-bepicolomobo-mission-mercury-orbit-arrival"
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/11/30/anthropic-delays-its-next-ai-model-as-amodei-calls-for-laws-to-slow-the-frontier/"
             }
           ]
         }
@@ -101,21 +97,21 @@
       "stories": [
         {
           "emoji": "🌡️",
-          "headline": "COP31 ends in Antalya without a deal after record overtime",
-          "region": "Turkey / Global",
+          "headline": "Study: climate change made the current 'super El Niño' 6.5 times more likely",
+          "region": "Global / Pacific",
           "paragraphs": [
-            "Nations rejected the agreement at a fraught closing session in Antalya on Sunday, almost two days after the summit was due to finish, making it the longest COP in history. The European Union, the UK and small island states such as Tuvalu refused to accept the text over the absence of references to fossil fuels. COP31 President Murat Kurum conceded the deal had failed to reach consensus. The EU and others said the final deal put forward by presidents Turkey and Australia was too weak to advance the fight against global warming.",
-            "Delegates worked through several drafts, but the split came down to whether the text should refer to oil, gas and coal at all. Developing countries also criticised the deal for not providing enough climate finance to help them adapt. The Independent reports that Saudi Arabia's delegation backed the draft's mention of carbon removal. It also reports that some campaigners criticised the EU for lacking its own fossil-fuel transition roadmap. The last time UN climate talks failed to produce a deal adopted by all was Copenhagen in 2009.",
-            "UN Secretary-General António Guterres said: 'There may be no consensus in the negotiating room. There is no ambiguity in the science.' The Independent reports that earlier agreements remain in place, and that smaller side agreements were reached, including on geothermal energy, greener freight corridors and raising electricity's share of global energy. Watch for whether the Turkish and Australian presidencies or the UN try to salvage elements before next year's talks."
+            "<cite index='111-3'>Carbon Brief reports that the 'super El Niño' now under way in the Pacific has been made stronger and more likely by human-caused climate change.</cite> <cite index='113-1,113-2'>The study in Environmental Research Letters finds an event of this forecast magnitude is about 6.5 times more likely than in a pre-industrial climate, with a range of 3.2 to 17.8, and 0.61C stronger.</cite> El Niño is a warm phase of a Pacific climate cycle that releases ocean heat into the atmosphere.",
+            "<cite index='78-3'>Carbon Brief's separate analysis gives 2026 a 67% chance of surpassing 2024 as the warmest year on record.</cite> <cite index='111-7'>An outside expert noted the analysis does not explain how warming makes El Niño events more likely.</cite> <cite index='116-4'>The influence of climate change on El Niño remains an area of active scientific debate.</cite>",
+            "The result lands days after COP31 in Antalya <cite index='35-1'>ended without a climate pact after negotiators failed to overcome divisions over fossil fuels.</cite> Attribution findings like this one are likely to feature in arguments over adaptation funding."
           ],
           "sources": [
             {
-              "name": "The Independent (via Yahoo News)",
-              "url": "https://www.yahoo.com/news/science/articles/cop31-fails-reach-climate-deal-124907599.html"
+              "name": "Carbon Brief",
+              "url": "https://www.carbonbrief.org/climate-change-has-made-powerful-el-nino-6-5-times-more-likely"
             },
             {
-              "name": "UN News",
-              "url": "https://news.un.org/en/story/2026/11/1168855"
+              "name": "Environmental Research Letters (IOP)",
+              "url": "https://iopscience.iop.org/article/10.1088/1748-9326/aec3c1"
             }
           ]
         }
@@ -126,28 +122,28 @@
       "stories": [
         {
           "emoji": "🛂",
-          "headline": "DOL proposes PERM overhaul as the December Visa Bulletin stays unpublished",
+          "headline": "Proposed DHS rule would end deference to prior approvals on H-1B and other extensions",
           "region": "United States",
           "paragraphs": [
-            "The Department of Labor has proposed what Boundless describes as the biggest changes to the PERM labor certification program in more than two decades. The proposal was scheduled for Federal Register publication on November 17, and comments are due January 19, 2027. It would eliminate the Schedule A exemption, which lets employers sponsoring professional nurses, physical therapists and certain other workers skip the standard recruitment process. It would also require most job advertisements to run at least 90 days, require recruitment reports to be filed with each application, and add reporting duties for employers that have laid off US workers. Boundless stresses the rules are not final and current PERM rules still apply.",
-            "PERM is the labor-market test required for most EB-2 and EB-3 green card sponsorships. Longer recruitment and extra paperwork could lengthen employer timelines, and health-care employers that rely on Schedule A could be affected most. It follows the administration's October suspension of Microsoft, Adobe and six IT services firms from PERM. A separate DHS proposal to end the 60-day grace period for laid-off H-1B and other nonimmigrant workers had a comment deadline of November 10.",
-            "The State Department had still not published the December Visa Bulletin as of November 22. Every bulletin since August has been late, and the department has not said why. Until a new bulletin is released, the November tables remain in effect. Immigration Analytics notes that USCIS is using the Dates for Filing chart for employment-based I-485s in November, with that window closing November 30. It also notes that the current funding stopgap runs through December 11. These details come from law-firm and legal-tech trackers rather than USCIS or DOL pages, so applicants should confirm them on official sites."
+            "<cite index='90-3'>A DHS proposed rule published in the Federal Register on 14 October would remove 8 CFR 214.1(c)(5), the provision that tells USCIS officers to give deference to a prior determination on Form I-129 requests when the parties and facts are unchanged.</cite> Form I-129 is the petition used for H-1B, L-1, O-1, TN and other temporary worker categories. Indian media, including Deccan Herald on 30 November, renewed attention on the proposal.",
+            "<cite index='90-5'>DHS's own analysis says the change would mainly increase requests for evidence (RFEs) on extension-of-stay petitions, because officers would examine eligibility afresh each time.</cite> <cite index='94-10'>The notice estimates a 2.9 percentage-point rise in the RFE rate among affected petitions, or about 6,044 additional RFEs a year.</cite> Law-firm analysis (not an official source) estimates about 208,429 petitions a year would lose the benefit of deference, and notes that <cite index='95-13'>the current regulation stays in effect unless and until a final rule is published.</cite>",
+            "The comment period closed on 13 November, per a law-firm summary. A final rule has not been published. Separately, <cite index='42-7,42-8'>the December Visa Bulletin left most employment-based cutoff dates unchanged, and the State Department warned that forward movement may not continue in later months.</cite> The January 2027 bulletin is expected in the second half of December."
           ],
           "sources": [
             {
-              "name": "Boundless",
-              "url": "https://www.boundless.com/blog/dol-proposed-perm-rule-changes"
+              "name": "Federal Register (DHS)",
+              "url": "https://www.federalregister.gov/documents/2026/10/14/2026-20941/removing-deference-to-prior-uscis-determinations-of-eligibility"
             },
             {
-              "name": "Immigration Analytics",
-              "url": "https://immigration-analytics.com/2026/11/08/december-2026-visa-bulletin/"
+              "name": "Deccan Herald",
+              "url": "https://www.deccanherald.com/world/us/us-proposes-stricter-review-of-h-1b-extensions-indians-could-face-more-scrutiny-heres-why-4236199"
             }
           ]
         }
       ]
     }
   ],
-  "immigration_watch": "Employers and workers with planned PERM filings should note that DOL's proposed overhaul, with comments due January 19, 2027, is not yet in effect, but it could lengthen recruitment and add layoff-related reporting if finalized. Applicants waiting on a priority date should note that the December Visa Bulletin had not been published as of November 22, so the November charts remain in effect. Applicants whose priority dates are current under November's Dates for Filing chart have until November 30 to file an I-485. USCIS also has yet to announce which chart it will use for December. Separately, Boundless data suggests that median processing times for employment-based green card cases rose to 157 days from 121 a year earlier.",
-  "generated_at": "2026-11-23T16:55:52.541231-05:00",
-  "period": "November 20 to November 23, 2026"
+  "immigration_watch": "No new final rules or fee changes affecting employment-based cases were found in this period. H-1B holders and employers planning extensions should note that the proposed rule ending deference to prior approvals is still only a proposal, and current rules apply until a final rule is published. For green card applicants, USCIS has said employment-based adjustment filers must use the Dates for Filing chart for December 2026 (per AILA's posting), while most final action dates were unchanged in the December Visa Bulletin and the State Department warned of possible retrogression. The January 2027 Visa Bulletin is expected in mid-to-late December.",
+  "generated_at": "2026-12-01T12:12:16.909814-05:00",
+  "period": "November 26 to December 1, 2026"
 }
